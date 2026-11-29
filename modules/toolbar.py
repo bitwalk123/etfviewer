@@ -1,4 +1,4 @@
-from PySide6.QtCore import Signal
+from PySide6.QtCore import Signal, QTimer
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (
     QComboBox,
@@ -17,16 +17,11 @@ class ETFToolBar(QToolBar):
         self.res = res
 
         self.combo = combo = QComboBox()
+        combo.currentTextChanged.connect(self.on_play)
         combo.addItems(res.get_list_etf())
         self.addWidget(combo)
 
-        action_play = QAction("Play", self)
-        icon_play = self.style().standardIcon(
-            QStyle.StandardPixmap.SP_MediaPlay
-        )
-        action_play.setIcon(icon_play)
-        action_play.triggered.connect(self.on_play)
-        self.addAction(action_play)
+        QTimer.singleShot(100, self.on_play)
 
     def on_play(self):
         self.notifyIdxName.emit(self.combo.currentText())
