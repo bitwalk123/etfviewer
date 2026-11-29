@@ -1,8 +1,6 @@
 from PySide6.QtCore import Signal, QTimer
-from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (
     QComboBox,
-    QStyle,
     QToolBar,
 )
 

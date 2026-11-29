@@ -22,17 +22,23 @@ class CandleStickCharts(FigureCanvas):
         self.setMinimumWidth(1000)
         self.setMinimumHeight(800)
 
-        # フォント設定
+        # フォント設定（等幅フォント）
         fm.fontManager.addfont(res.path_monospace)
         font_prop = fm.FontProperties(fname=res.path_monospace)
         mpl.rcParams["font.family"] = font_prop.get_name()
         mpl.rcParams["font.size"] = 12
 
     def plot(self, name_idx: str):
-        list_info = self.prep_data(name_idx)
+        """
+        ローソク足チャートの作成
+        :param name_idx: インデックス名
+        :return:
+        """
+        self.remove_axes()  # 軸の消去
 
-        self.remove_axes()
+        list_info = self.prep_data(name_idx)
         n = len(list_info)
+
         ax = dict()
         axes = self.fig.subplots(n, 1)
         for i, axis in enumerate(axes):
@@ -89,6 +95,7 @@ class CandleStickCharts(FigureCanvas):
         for i, symbol in enumerate(self.res.dict_etf[name_idx]):
             dict_info = dict()
             yticker = yf.Ticker(symbol)
+
             df0 = yticker.history(period="3y", interval="1d")
             df0.index = df0.index.tz_localize(None)
             df0["mm100"] = df0["Close"].rolling(100).median()
