@@ -20,4 +20,8 @@ class ETFViewer(QMainWindow):
 
         # ツール・バー
         toolbar = ETFToolBar(res)
+        toolbar.notifyIdxName.connect(self.on_play)
         self.addToolBar(toolbar)
+
+    def on_play(self, name_idx:str):
+        print(name_idx)
