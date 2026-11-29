@@ -96,7 +96,8 @@ class CandleStickCharts(FigureCanvas):
             dict_info = dict()
             yticker = yf.Ticker(symbol)
 
-            df0 = yticker.history(period="3y", interval="1d")
+            # 四本値データ
+            df0 = yticker.history(period="2y", interval="1d")
             df0.index = df0.index.tz_localize(None)
             df0["mm100"] = df0["Close"].rolling(100).median()
             df0["mm200"] = df0["Close"].rolling(200).median()
@@ -109,6 +110,7 @@ class CandleStickCharts(FigureCanvas):
                 df = df0[dt_start <= df0.index]  # type: ignore
             dict_info["df"] = df
 
+            # チャートのタイトル文字列
             yf_info = yticker.info
             if "longName" in yf_info:
                 dict_info["title"] = f"{yf_info['longName']} ({symbol})"
