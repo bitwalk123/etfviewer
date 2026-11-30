@@ -1,5 +1,6 @@
 import matplotlib as mpl
 import mplfinance as mpf
+import pandas as pd
 import yfinance as yf
 from matplotlib import (
     font_manager as fm,
@@ -108,7 +109,9 @@ class CandleStickCharts(FigureCanvas):
                 dt_start = df.index[0]
             else:
                 df = df0[dt_start <= df0.index]  # type: ignore
+
             dict_info["df"] = df
+
 
             # チャートのタイトル文字列
             yf_info = yticker.info
